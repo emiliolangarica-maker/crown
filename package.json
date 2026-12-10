@@ -1,5 +1,5 @@
 {
-    "name": "taskflow",
+    "name": "crown",
     "version": "0.1.0",
     "scripts": {
         "test": "vitest"
