@@ -21,6 +21,7 @@ export function renderTask(task) {
   const taskText = document.createElement("span");
   taskText.textContent = task.name;
 
+  taskElement.classList.add("task");
   taskElement.appendChild(taskText);
 
   taskCheckBox.checked = task.completed;
@@ -100,7 +101,7 @@ function toggleTask(taskElement, task, taskCheckBox) {
 // TASKS FILTERING
 
 export function applyTaskFilter() {
-  const taskElements = taskList.querySelectorAll("p");
+  const taskElements = taskList.querySelectorAll(".task");
 
   taskElements.forEach(function (taskElement) {
     if (
@@ -110,10 +111,13 @@ export function applyTaskFilter() {
         !taskElement.classList.contains("completed"))
     ) {
       taskElement.style.display = "none";
+      taskElement.classList.remove("task-shown");
     } else {
       taskElement.style.display = "flex";
+      taskElement.classList.add("task-shown");
     }
   });
+  updateEmptyState(taskElements);
 }
 
 export function setActiveFilter(newFilter) {
@@ -128,6 +132,33 @@ export function setActiveFilter(newFilter) {
   );
   filterButtons[newFilter].classList.add("active-filter");
   applyTaskFilter();
+}
+
+const emptyStateMessage = document.createElement("p");
+emptyStateMessage.classList.add("empty-state-message");
+
+export function updateEmptyState(taskElements) {
+  if (
+    Array.from(taskElements).some((taskElement) =>
+      taskElement.classList.contains("task-shown"),
+    )
+  ) {
+    taskList.classList.remove("task-list-empty");
+    if (taskList.contains(emptyStateMessage)) {
+      taskList.removeChild(emptyStateMessage);
+    }
+  } else {
+    taskList.classList.add("task-list-empty");
+    taskList.appendChild(emptyStateMessage);
+
+    if (appState.activeFilter === "pending" && taskElements.length > 0) {
+      emptyStateMessage.textContent = "¡Has completado todas tus tareas!";
+    } else if (appState.activeFilter === "completed") {
+      emptyStateMessage.textContent = "Aquí aparecerán tus tareas completadas";
+    } else {
+      emptyStateMessage.textContent = "Agrega una tarea para comenzar";
+    }
+  }
 }
 
 // TASK SYNCHRONIZATION

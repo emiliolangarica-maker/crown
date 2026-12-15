@@ -16,6 +16,7 @@ The project combines task management, time-tracking tools, and a custom dark int
 - Mark tasks as completed or pending.
 - Filter tasks by status: Pending, Completed, and All.
 - Display a dynamic completion counter.
+- Display contextual empty-state messages based on the active filter.
 - Automatically save tasks using browser `localStorage`.
 
 ### Time management
@@ -30,12 +31,15 @@ The project combines task management, time-tracking tools, and a custom dark int
 - Custom dark theme with gradients and visual effects.
 - SVG icons and interactive controls.
 - Modular and organized interface components.
+- Responsive empty states with centered messages and adaptive task list height.
+- Consistent button alignment across desktop and mobile devices.
 
 ## Responsive Design
 
-- **Mobile (≤700px):** Switches to a single-column layout. Task and timer panels occupy the available width.
-- **Tablet (701–1006px):** Maintains the two-column layout with adjusted spacing and padding.
-- **Desktop (>1006px):** Uses a centered layout with a maximum width of 1000px.
+- **Mobile (≤700px):** Single-column layout with full-width panels and a reduced empty task list height of 250px.
+- **Tablet (701–1040px):** Two-column layout with adjusted spacing and a reduced empty task list height of 300px.
+- **Desktop (>1040px):** Centered layout with a maximum width of 1000px and a standard task list height of 425px.
+- Consistent bottom spacing across screen sizes.
 
 ## Technologies
 
