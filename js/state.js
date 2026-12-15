@@ -7,6 +7,7 @@ export const appState = {
   tasks: loadTasks(),
   elapsedSeconds: 0,
   stopwatchIntervalId: null,
+  totalSeconds: 0,
   remainingSeconds: 0,
   timerIntervalId: null,
 };

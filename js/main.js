@@ -27,7 +27,12 @@ import {
   updateTaskCount,
   setActiveFilter,
 } from "./tasks.js";
-import { resetTimer, startTimer, pauseTimer } from "./timer.js";
+import {
+  resetTimer,
+  startTimer,
+  pauseTimer,
+  updateTimerPanel,
+} from "./timer.js";
 
 // EVENT LISTENERS
 
@@ -50,6 +55,7 @@ stopwatchFilterButton.addEventListener("click", function () {
   stopwatch.style.display = "flex";
   stopwatchFilterButton.classList.add("active-filter");
   timerFilterButton.classList.remove("active-filter");
+  updateTimerPanel(false);
 });
 
 stopwatchForm.addEventListener("submit", function (event) {
@@ -73,6 +79,7 @@ timerFilterButton.addEventListener("click", function () {
   stopwatch.style.display = "none";
   stopwatchFilterButton.classList.remove("active-filter");
   timerFilterButton.classList.add("active-filter");
+  updateTimerPanel(true);
 });
 
 timerForm.addEventListener("submit", function (event) {

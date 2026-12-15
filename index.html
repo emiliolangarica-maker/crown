@@ -3,37 +3,192 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>Crown</title>
+
+    <!-- Styles and favicon -->
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.webp" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Metadata -->
+    <meta
+      name="description"
+      content="Organiza tus tareas y administra tu tiempo con Crown."
+    />
+    <meta name="author" content="Emilio Langarica" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Crown" />
+    <meta property="og:site_name" content="Crown" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Organiza tus tareas y administra tu tiempo con Crown."
+    />
+    <meta
+      property="og:image"
+      content="https://emiliolangarica-maker.github.io/crown/assets/crown-logo.png"
+    />
+    <meta
+      property="og:url"
+      content="https://emiliolangarica-maker.github.io/crown/"
+    />
   </head>
   <body>
-    <h1><span class="gradient-text">Crown</span></h1>
+    <h1><img src="./assets/crown-logo.png" alt="Crown" /></h1>
 
     <main id="app">
-      <div id="task-header">
-        <h2>Mis tareas</h2>
-        <p id="task-count">No tienes tareas pendientes</p>
-      </div>
+      <section id="tasks">
+        <div id="task-header">
+          <h2>MIS TAREAS</h2>
+          <p id="task-count">No tienes tareas pendientes</p>
+        </div>
 
-      <form id="task-form">
-        <input
-          type="text"
-          id="new-task-input"
-          placeholder="Escribe una nueva tarea..."
-          spellcheck="false"
-          autocomplete="off"
-        />
-        <button id="add-task" type="submit" aria-label="Agregar tarea">
-          +
-        </button>
-      </form>
-      <div id="stopwatch-and-timer">
+        <form id="task-form">
+          <div class="task-input-wrapper">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20h9" />
+              <path
+                d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5Z"
+              />
+            </svg>
+
+            <input
+              type="text"
+              id="new-task-input"
+              placeholder="Nueva tarea"
+              autocomplete="off"
+              aria-label="Nueva tarea"
+            />
+          </div>
+          <button id="add-task" type="submit" aria-label="Agregar tarea">
+            +
+          </button>
+        </form>
+        <div id="task-filters">
+          <button
+            id="filter-pending"
+            type="button"
+            class="active-filter filter-button"
+            aria-label="Tareas pendientes"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 4 4L19 6" />
+            </svg>
+            Pendientes
+          </button>
+          <button
+            id="filter-completed"
+            type="button"
+            class="filter-button"
+            aria-label="Tareas hechas"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="m8 12 3 3 5-6" />
+            </svg>
+            Hechas
+          </button>
+          <button
+            id="filter-all"
+            type="button"
+            class="filter-button"
+            aria-label="Todas las tareas"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="4" y="4" width="6" height="6" rx="1" />
+              <rect x="14" y="4" width="6" height="6" rx="1" />
+              <rect x="4" y="14" width="6" height="6" rx="1" />
+              <rect x="14" y="14" width="6" height="6" rx="1" />
+            </svg>
+            Todas
+          </button>
+        </div>
+
+        <div id="task-list"></div>
+      </section>
+
+      <section id="stopwatch-and-timer" aria-label="Herramientas de tiempo">
         <div id="stopwatch-and-timer-filters">
-          <button id="filter-stopwatch" type="button" class="active-filter">
+          <button
+            id="filter-stopwatch"
+            type="button"
+            class="active-filter filter-button"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="14" r="8" />
+              <path d="M12 10v4l2 2" />
+              <path d="M10 2h4" />
+              <path d="M12 2v4" />
+            </svg>
             Cronómetro
           </button>
-          <button id="filter-timer" type="button">Temporizador</button>
+          <button id="filter-timer" type="button" class="filter-button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2h12M6 22h12" />
+              <path d="M7 2v5l5 5-5 5v5" />
+              <path d="M17 2v5l-5 5 5 5v5" />
+            </svg>
+            Temporizador
+          </button>
         </div>
         <!-- STOPWATCH -->
         <div id="stopwatch">
@@ -116,14 +271,34 @@
         </div>
         <!-- TIMER -->
         <div id="timer">
-          <!-- TIME -->
-          <div class="time-display">
-            <span id="timer-display">0:00</span>
+          <div id="timer-ring">
+            <svg viewBox="0 0 100 100" width="150" height="150">
+              <defs>
+                <linearGradient id="timer-gradient">
+                  <stop offset="0%" stop-color="#724ee5" />
+                  <stop offset="100%" stop-color="#db7def" />
+                </linearGradient>
+              </defs>
+              <circle class="timer-ring-bg" cx="50" cy="50" r="40" />
+              <circle
+                id="timer-ring-progress"
+                cx="50"
+                cy="50"
+                r="40"
+                stroke-dasharray="0 100"
+                pathLength="100"
+              />
+            </svg>
+            <div class="time-display">
+              <span id="timer-display">0:00</span>
+            </div>
           </div>
+
+          <!-- TIME -->
           <form id="timer-form">
             <div id="timer-input-container">
-              <input type="number" id="timer-minutes" />
-              <p>Minutos</p>
+              <input type="number" id="timer-minutes" min="1" />
+              <label for="timer-minutes">Minutos</label>
             </div>
             <div id="timer-controls">
               <!-- START -->
@@ -195,24 +370,8 @@
               </button>
             </div>
           </form>
-          <progress
-            id="timer-progress"
-            max="1"
-            value="0"
-            aria-label="Progreso del temporizador"
-          ></progress>
         </div>
-      </div>
-
-      <div id="task-filters">
-        <button id="filter-pending" type="button" class="active-filter">
-          Pendientes
-        </button>
-        <button id="filter-completed" type="button">Hechas</button>
-        <button id="filter-all" type="button">Todas</button>
-      </div>
-
-      <div id="task-list"></div>
+      </section>
     </main>
 
     <script type="module" src="js/main.js"></script>

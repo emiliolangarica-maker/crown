@@ -8,6 +8,7 @@ export const completedFilterButton =
 export const allFilterButton = document.getElementById("filter-all");
 export const pendingFilterButton = document.getElementById("filter-pending");
 
+export const stopwatchAndTimer = document.getElementById("stopwatch-and-timer");
 export const stopwatchFilterButton =
   document.getElementById("filter-stopwatch");
 export const timerFilterButton = document.getElementById("filter-timer");
@@ -35,4 +36,5 @@ export const stopwatchPauseIcon = document.getElementById(
   "stopwatch-pause-icon",
 );
 
-export const timerProgress = document.getElementById("timer-progress");
+export const timerRingProgress = document.getElementById("timer-ring-progress");
+export const timerRing = document.getElementById("timer-ring");

@@ -1,11 +1,13 @@
 import {
   timerMinutesInput,
-  timerProgress,
   timerDisplay,
   timerPlayIcon,
   timerPauseIcon,
   timerInputContainer,
   resetTimerButton,
+  timerRingProgress,
+  timerRing,
+  stopwatchAndTimer,
 } from "./dom.js";
 import { appState } from "./state.js";
 import { formatTime } from "./utils.js";
@@ -19,16 +21,21 @@ export function startTimer() {
     }
 
     appState.remainingSeconds = minutes * 60;
-    timerProgress.style.display = "flex";
-    timerProgress.max = appState.remainingSeconds;
-    timerProgress.value = 0;
-    timerMinutesInput.value = "";
-  }
+    timerRing.style.display = "flex";
 
+    timerMinutesInput.value = "";
+    appState.totalSeconds = appState.remainingSeconds;
+  }
+  updateTimerPanel(true);
   timerDisplay.textContent = formatTime(appState.remainingSeconds);
   appState.timerIntervalId = setInterval(function () {
     appState.remainingSeconds--;
-    timerProgress.value = timerProgress.max - appState.remainingSeconds;
+
+    const percent =
+      ((appState.totalSeconds - appState.remainingSeconds) /
+        appState.totalSeconds) *
+      100;
+    timerRingProgress.setAttribute("stroke-dasharray", `${percent} 100`);
     timerDisplay.textContent = formatTime(appState.remainingSeconds);
 
     if (appState.remainingSeconds === 0) {
@@ -50,12 +57,22 @@ export function pauseTimer() {
 export function resetTimer() {
   pauseTimer();
   appState.remainingSeconds = 0;
-  timerProgress.value = 0;
   timerDisplay.textContent = "0:00";
   timerPlayIcon.style.display = "flex";
   timerPauseIcon.style.display = "none";
   timerDisplay.style.display = "none";
   timerInputContainer.style.display = "flex";
   resetTimerButton.style.visibility = "hidden";
-  timerProgress.style.display = "none";
+  timerRing.style.display = "none";
+  timerRingProgress.setAttribute("stroke-dasharray", "0 100");
+  updateTimerPanel(false);
+}
+
+export function updateTimerPanel(isTimerVisible) {
+  const timerHasStarted = appState.remainingSeconds > 0;
+
+  stopwatchAndTimer.classList.toggle(
+    "timer-expanded",
+    isTimerVisible && timerHasStarted,
+  );
 }
