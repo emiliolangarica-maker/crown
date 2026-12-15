@@ -562,3 +562,9 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: 24px;
   }
 }
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
