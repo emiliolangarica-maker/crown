@@ -556,7 +556,8 @@ input[type="number"]::-webkit-outer-spin-button {
   justify-content: center;
 }
 
-#pomodoro-display {
+#pomodoro-display,
+#toggle-pomodoro {
   display: none;
 }
 

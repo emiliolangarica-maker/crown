@@ -12,4 +12,5 @@ export const appState = {
   timerIntervalId: null,
   pomodoroIntervalId: null,
   remainingSecondsPomodoro: 0,
+  pomodoroPhase: null,
 };

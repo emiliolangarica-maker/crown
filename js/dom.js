@@ -10,6 +10,7 @@ export const pomodoroButton = document.getElementById("pomodoro-button");
 export const pomodoroSection = document.getElementById("pomodoro");
 export const startPomodoroButton = document.getElementById("start-pomodoro");
 export const pomodoroDisplay = document.getElementById("pomodoro-display");
+export const togglePomodoroButton = document.getElementById("toggle-pomodoro");
 
 export const completedFilterButton =
   document.getElementById("filter-completed");
