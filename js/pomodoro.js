@@ -1,4 +1,5 @@
 import {
+  finishPomodoroButton,
   pomodoroDisplay,
   startPomodoroButton,
   togglePomodoroButton,
@@ -10,6 +11,7 @@ startPomodoroButton.addEventListener("click", () => {
   pomodoroDisplay.style.display = "flex";
   togglePomodoroButton.style.display = "flex";
   startPomodoroButton.style.display = "none";
+  finishPomodoroButton.style.display = "flex";
   appState.remainingSecondsPomodoro = 10;
   Notification.requestPermission();
   startFocus();
@@ -64,4 +66,15 @@ togglePomodoroButton.addEventListener("click", () => {
     }
   }
   isPomodoroPaused = !isPomodoroPaused;
+});
+
+finishPomodoroButton.addEventListener("click", () => {
+  clearInterval(appState.pomodoroIntervalId);
+  appState.pomodoroPhase = null;
+  pomodoroDisplay.style.display = "none";
+  togglePomodoroButton.style.display = "none";
+  startPomodoroButton.style.display = "flex";
+  finishPomodoroButton.style.display = "none";
+  isPomodoroPaused = false;
+  togglePomodoroButton.textContent = "Pausar";
 });
