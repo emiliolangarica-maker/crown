@@ -7,17 +7,17 @@ import {
 import { appState } from "./state.js";
 import { formatTime } from "./utils.js";
 
-startPomodoroButton.addEventListener("click", () => {
+export function startPomodoro() {
   pomodoroDisplay.style.display = "flex";
   togglePomodoroButton.style.display = "flex";
   startPomodoroButton.style.display = "none";
   finishPomodoroButton.style.display = "flex";
   appState.remainingSecondsPomodoro = 10;
+  appState.pomodoroPhase = "focus";
   Notification.requestPermission();
-  startFocus();
-});
+}
 
-function startFocus() {
+export function startFocus() {
   appState.pomodoroPhase = "focus";
   pomodoroDisplay.textContent = formatTime(appState.remainingSecondsPomodoro);
   appState.pomodoroIntervalId = setInterval(() => {
@@ -34,7 +34,7 @@ function startFocus() {
   }, 1000);
 }
 
-function startBreak() {
+export function startBreak() {
   appState.pomodoroPhase = "break";
   pomodoroDisplay.textContent = formatTime(appState.remainingSecondsPomodoro);
   appState.pomodoroIntervalId = setInterval(() => {
@@ -50,31 +50,3 @@ function startBreak() {
     }
   }, 1000);
 }
-
-let isPomodoroPaused = false;
-
-togglePomodoroButton.addEventListener("click", () => {
-  if (isPomodoroPaused === false) {
-    clearInterval(appState.pomodoroIntervalId);
-    togglePomodoroButton.textContent = "Reanudar";
-  } else {
-    togglePomodoroButton.textContent = "Pausar";
-    if (appState.pomodoroPhase === "focus") {
-      startFocus();
-    } else {
-      startBreak();
-    }
-  }
-  isPomodoroPaused = !isPomodoroPaused;
-});
-
-finishPomodoroButton.addEventListener("click", () => {
-  clearInterval(appState.pomodoroIntervalId);
-  appState.pomodoroPhase = null;
-  pomodoroDisplay.style.display = "none";
-  togglePomodoroButton.style.display = "none";
-  startPomodoroButton.style.display = "flex";
-  finishPomodoroButton.style.display = "none";
-  isPomodoroPaused = false;
-  togglePomodoroButton.textContent = "Pausar";
-});

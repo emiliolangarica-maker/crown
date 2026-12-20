@@ -17,6 +17,10 @@ import {
   stopwatch,
   stopwatchPlayIcon,
   stopwatchPauseIcon,
+  startPomodoroButton,
+  togglePomodoroButton,
+  finishPomodoroButton,
+  pomodoroDisplay,
 } from "./dom.js";
 import { appState } from "./state.js";
 import { resetStopwatch, startStopwatch, pauseStopwatch } from "./stopwatch.js";
@@ -34,7 +38,7 @@ import {
   updateTimerPanel,
 } from "./timer.js";
 import "./time-tools.js";
-import "./pomodoro.js";
+import { startPomodoro, startFocus, startBreak } from "./pomodoro.js";
 // EVENT LISTENERS
 
 taskForm.addEventListener("submit", addTask);
@@ -49,6 +53,39 @@ allFilterButton.addEventListener("click", function () {
 
 pendingFilterButton.addEventListener("click", () => {
   setActiveFilter("pending");
+});
+
+startPomodoroButton.addEventListener("click", () => {
+  startPomodoro();
+  startFocus();
+});
+
+togglePomodoroButton.addEventListener("click", () => {
+  if (isPomodoroPaused === false) {
+    clearInterval(appState.pomodoroIntervalId);
+    togglePomodoroButton.textContent = "Reanudar";
+  } else {
+    togglePomodoroButton.textContent = "Pausar";
+    if (appState.pomodoroPhase === "focus") {
+      startFocus();
+    } else {
+      startBreak();
+    }
+  }
+  isPomodoroPaused = !isPomodoroPaused;
+});
+
+let isPomodoroPaused = false;
+
+finishPomodoroButton.addEventListener("click", () => {
+  clearInterval(appState.pomodoroIntervalId);
+  appState.pomodoroPhase = null;
+  pomodoroDisplay.style.display = "none";
+  togglePomodoroButton.style.display = "none";
+  startPomodoroButton.style.display = "flex";
+  finishPomodoroButton.style.display = "none";
+  isPomodoroPaused = false;
+  togglePomodoroButton.textContent = "Pausar";
 });
 
 stopwatchFilterButton.addEventListener("click", function () {
