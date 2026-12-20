@@ -3,6 +3,14 @@ export const taskForm = document.getElementById("task-form");
 export const taskList = document.getElementById("task-list");
 export const taskCountLabel = document.getElementById("task-count");
 
+export const stopwatchAndTimerButton = document.getElementById(
+  "stopwatch-and-timer-button",
+);
+export const pomodoroButton = document.getElementById("pomodoro-button");
+export const pomodoroSection = document.getElementById("pomodoro");
+export const startPomodoroButton = document.getElementById("start-pomodoro");
+export const pomodoroDisplay = document.getElementById("pomodoro-display");
+
 export const completedFilterButton =
   document.getElementById("filter-completed");
 export const allFilterButton = document.getElementById("filter-all");

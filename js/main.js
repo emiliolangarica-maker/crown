@@ -33,7 +33,8 @@ import {
   pauseTimer,
   updateTimerPanel,
 } from "./timer.js";
-
+import "./time-tools.js";
+import "./pomodoro.js";
 // EVENT LISTENERS
 
 taskForm.addEventListener("submit", addTask);
